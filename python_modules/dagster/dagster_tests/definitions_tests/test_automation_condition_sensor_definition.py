@@ -40,6 +40,16 @@ def test_constructor(selection: AssetSelection, user_code: bool) -> None:
             automation_sensor(dg.build_sensor_context())
 
 
+def test_owners() -> None:
+    owners = ["team:data", "analyst@example.com"]
+    sensor = dg.AutomationConditionSensorDefinition("automation", target="*", owners=owners)
+    assert sensor.owners == owners
+    assert sensor.with_attributes(metadata={"revision": 2}).owners == owners
+
+    with pytest.raises(dg.DagsterInvalidDefinitionError, match="Invalid owner"):
+        dg.AutomationConditionSensorDefinition("automation", target="*", owners=["invalid"])
+
+
 def test_default_condition() -> None:
     with pytest.raises(ParameterCheckError, match="non-user-code"):
         dg.AutomationConditionSensorDefinition(

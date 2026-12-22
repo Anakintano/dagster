@@ -149,6 +149,8 @@ class AutomationConditionSensorDefinition(SensorDefinition, IHasInternalInit):
             sensor. The actual interval will be longer if the sensor evaluation takes longer than
             the provided interval.
         description (Optional[str]): A human-readable description of the sensor.
+        owners (Optional[Sequence[str]]): (Beta) Email addresses or team names prefixed with
+            `team:` that own the sensor.
         emit_backfills (bool): If set to True, will emit a backfill on any tick where more than one partition
             of any single asset is requested, rather than individual runs. Defaults to True.
         use_user_code_server (bool): (Beta) If set to True, this sensor will be evaluated in the user
@@ -208,6 +210,7 @@ class AutomationConditionSensorDefinition(SensorDefinition, IHasInternalInit):
         emit_backfills: bool = True,
         use_user_code_server: bool = False,
         default_condition: AutomationCondition | None = None,
+        owners: Sequence[str] | None = None,
         **kwargs: Any,
     ):
         only_allow_hidden_params_in_kwargs(AutomationConditionSensorDefinition, kwargs)
@@ -265,6 +268,7 @@ class AutomationConditionSensorDefinition(SensorDefinition, IHasInternalInit):
             default_status=default_status,
             required_resource_keys=None,
             asset_selection=target,
+            owners=owners,
             tags=tags,
             metadata=metadata,
         )
@@ -308,6 +312,7 @@ class AutomationConditionSensorDefinition(SensorDefinition, IHasInternalInit):
         emit_backfills: bool,
         use_user_code_server: bool,
         default_condition: AutomationCondition | None,
+        owners: Sequence[str] | None,
         **kwargs: Any,
     ) -> "AutomationConditionSensorDefinition":
         return AutomationConditionSensorDefinition(
@@ -322,6 +327,7 @@ class AutomationConditionSensorDefinition(SensorDefinition, IHasInternalInit):
             emit_backfills=emit_backfills,
             use_user_code_server=use_user_code_server,
             default_condition=default_condition,
+            owners=owners,
             **kwargs,
         )
 
@@ -347,4 +353,5 @@ class AutomationConditionSensorDefinition(SensorDefinition, IHasInternalInit):
             emit_backfills=self._emit_backfills,
             use_user_code_server=self._use_user_code_server,
             default_condition=self._default_condition,
+            owners=self.owners or None,
         )
